@@ -155,7 +155,7 @@ def m2_ratio_stored(L, m):
 
 def mtd(t):
     return (f"≈{moz(t['mtd_contracts']*t['oz_per_contract'])} = {t['mtd_contracts']:,} contracts × "
-            f"{t['oz_per_contract']:,} oz (CME Metals Issues and Stops MTD report, as of {D(t['mtd_date'])}).")
+            f"{t['oz_per_contract']:,} oz (CME Issues and Stops data, as of {D(t['mtd_date'])}).")
 
 
 def mtd_pct(t):
