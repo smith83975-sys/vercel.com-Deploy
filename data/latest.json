@@ -194,7 +194,7 @@
     }
   },
   "paper_to_metal": {
-    "computed_at": "2026-12-17T19:20:40Z",
+    "computed_at": "2026-12-17T19:29:07Z",
     "computed_by": "scripts/compute_paper_to_metal.py",
     "formula": {
       "paper_oz": "open interest contracts x oz per contract (silver 5,000 oz; gold 100 oz)",
@@ -202,7 +202,8 @@
       "ratio_vs_registered": "paper oz / registered oz  [secondary]",
       "coverage_total_pct": "total vault oz / paper oz x 100",
       "implied_m2": "M2 / metal oz (gold: US Treasury gold reserve; silver: total COMEX silver)",
-      "m2_paper_ratio": "implied price / spot (live in browser; stored value uses spot_last_known)"
+      "m2_paper_ratio": "implied price / spot (live in browser; stored value uses spot_last_known)",
+      "implied_m2_5pct": "5% x M2 / metal oz (gold: US Treasury gold reserve; silver: total COMEX silver) [hypothetical partial backing]"
     },
     "vault": {
       "report_date": "2026-12-14",
@@ -287,11 +288,16 @@
       "implied_silver_m2_vs_registered_secondary": 324312.95,
       "m2_paper_ratio_gold_at_stored_spot": 24.27,
       "m2_paper_ratio_silver_at_stored_spot": 1837.0,
-      "stored_spot_as_of": "2026-12-17T19:20:07Z"
+      "stored_spot_as_of": "2026-12-17T19:20:07Z",
+      "m2_5pct_share": 0.05,
+      "implied_gold_m2_5pct_usd_per_oz": 4499.6,
+      "implied_silver_m2_5pct_usd_per_oz": 3995.41,
+      "m2_5pct_ratio_gold_at_stored_spot": 1.21,
+      "m2_5pct_ratio_silver_at_stored_spot": 91.85
     }
   },
   "resource_backing": {
-    "computed_at": "2026-12-17T19:20:40Z",
+    "computed_at": "2026-12-17T19:29:07Z",
     "computed_by": "scripts/compute_resource_backing.py",
     "inputs_file": "data/resources.json",
     "hypothetical": true,
@@ -348,7 +354,7 @@
         "series": "DCOILWTICO",
         "value": 77.73,
         "as_of": "2026-12-15",
-        "retrieved_at": "2026-12-17T19:20:40Z"
+        "retrieved_at": "2026-12-17T19:29:07Z"
       },
       "henry_hub": {
         "label": "Henry Hub natural gas spot",
@@ -358,7 +364,7 @@
         "series": "DHHNGSP",
         "value": 3.29,
         "as_of": "2026-12-15",
-        "retrieved_at": "2026-12-17T19:20:40Z"
+        "retrieved_at": "2026-12-17T19:29:07Z"
       },
       "copper": {
         "label": "Global copper price (monthly average)",
@@ -368,7 +374,7 @@
         "series": "PCOPPUSDM",
         "value": 14507.9736363636,
         "as_of": "2026-10-01",
-        "retrieved_at": "2026-12-17T19:20:40Z"
+        "retrieved_at": "2026-12-17T19:29:07Z"
       },
       "coal": {
         "label": "Average US coal sales price, all ranks (2024 annual)",

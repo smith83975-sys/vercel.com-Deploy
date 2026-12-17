@@ -66,6 +66,7 @@ def compute(L):
             'coverage_total_pct': 'total vault oz / paper oz x 100',
             'implied_m2': 'M2 / metal oz (gold: US Treasury gold reserve; silver: total COMEX silver)',
             'm2_paper_ratio': 'implied price / spot (live in browser; stored value uses spot_last_known)',
+            'implied_m2_5pct': '5% x M2 / metal oz (gold: US Treasury gold reserve; silver: total COMEX silver) [hypothetical partial backing]',
         },
         'vault': {'report_date': c.get('report_date'), 'report_date_label': fmt_date(c.get('report_date')),
                   'source': c.get('source'), 'sources': VAULT_SOURCES},
@@ -108,6 +109,13 @@ def compute(L):
     ms['m2_paper_ratio_gold_at_stored_spot'] = r(ms['implied_gold_m2_usd_per_oz'] / g, 2) if g and ms['implied_gold_m2_usd_per_oz'] else None
     ms['m2_paper_ratio_silver_at_stored_spot'] = r(ms['implied_silver_m2_usd_per_oz'] / s, 1) if s and ms['implied_silver_m2_usd_per_oz'] else None
     ms['stored_spot_as_of'] = sp.get('as_of')
+    # hypothetical 5% M2 backing (illustrative partial-backing arithmetic only)
+    P5 = 0.05
+    ms['m2_5pct_share'] = P5
+    ms['implied_gold_m2_5pct_usd_per_oz'] = r(P5 * m2 / goz, 2) if m2 and goz else None
+    ms['implied_silver_m2_5pct_usd_per_oz'] = r(P5 * m2 / s_tot, 2) if m2 and s_tot else None
+    ms['m2_5pct_ratio_gold_at_stored_spot'] = r(ms['implied_gold_m2_5pct_usd_per_oz'] / g, 2) if g and ms['implied_gold_m2_5pct_usd_per_oz'] else None
+    ms['m2_5pct_ratio_silver_at_stored_spot'] = r(ms['implied_silver_m2_5pct_usd_per_oz'] / s, 2) if s and ms['implied_silver_m2_5pct_usd_per_oz'] else None
     out['money_supply'] = ms
     return out
 

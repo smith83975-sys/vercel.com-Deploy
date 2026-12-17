@@ -144,6 +144,23 @@ def implied(L, m, money='m2', pct=100):
             f"{_reserve(L, m)}.")
 
 
+def implied_5pct(L, m):
+    ms = L['paper_to_metal']['money_supply']
+    p = ms.get('m2_5pct_share', 0.05)
+    v = ms['implied_gold_m2_5pct_usd_per_oz' if m == 'gold' else 'implied_silver_m2_5pct_usd_per_oz']
+    return (f"{usd(v)}/oz at {p*100:.0f}% M2 backing = {p*100:.0f}% × {tr(ms['m2_usd'])} M2 ({M(ms['m2_month'])}, {FRED['m2']}) ÷ "
+            f"{_reserve(L, m)}.")
+
+
+def m2_5pct_ratio_stored(L, m):
+    ms = L['paper_to_metal']['money_supply']
+    sp = L['paper_to_metal']['spot']
+    v = ms['implied_gold_m2_5pct_usd_per_oz' if m == 'gold' else 'implied_silver_m2_5pct_usd_per_oz']
+    s = sp['gold_usd' if m == 'gold' else 'silver_usd']
+    return (f"{v/s:,.2f}× spot = {usd(v)} (5% M2 backing) ÷ {usd(s)} {m} spot "
+            f"({sp['source']}, stored {ts(sp['as_of'])}; live spot replaces it in your browser).")
+
+
 def m2_ratio_stored(L, m):
     ms = L['paper_to_metal']['money_supply']
     sp = L['paper_to_metal']['spot']
