@@ -20,7 +20,7 @@ pan(+lx.toFixed(1),ly,80)+pan(+rx.toFixed(1),ry,130)+obj+bills+
 '<text x="'+rx.toFixed(0)+'" y="'+(ry+148).toFixed(0)+'" font-size="12" text-anchor="middle" fill="#999">each bundle = $'+per+'</text></svg>';}
 function tiers(m,oz,sp){const el=$('lp-'+m+'-tiers');if(!el)return;const M=PM&&PM.money_supply&&PM.money_supply.m2_usd;const nm=m==='gold'?'gold':'silver';
 let h='<p class="pm-tiers-intro">If '+nm+' backed X% of the money supply, the price per ounce would need to be… <em>(hypothetical, not a prediction, not financial advice)</em></p><table class="pm-tier-table"><thead><tr><th>Backing</th><th>Implied price</th><th>vs spot</th></tr></thead><tbody>';
-[5,30,40,50,100].forEach(p=>{let v='Unavailable',x='Unavailable';if(M&&oz>0){const i=p/100*M/oz;v=usd(i)+' /oz';if(sp&&sp.price>0)x=(i/sp.price).toLocaleString('en-US',{maximumFractionDigits:i/sp.price<100?1:0})+'x spot';}h+='<tr><td>'+p+'%</td><td>'+v+'</td><td>'+x+'</td></tr>';});
+[5,30,40,50,100].forEach(p=>{let v='Unavailable',x='Unavailable';if(M&&oz>0){const i=p/100*M/oz;v=usd(i)+' /oz';if(sp&&sp.price>0)x=(i/sp.price).toLocaleString('en-US',{maximumFractionDigits:i/sp.price<100?1:0})+'x spot';}h+='<tr><td>'+p+'%'+(p===5?' (Most likely)':'')+'</td><td>'+v+'</td><td>'+x+'</td></tr>';});
 el.innerHTML=h+'</tbody></table>'+(M&&oz>0?'<p class="calc-basis"><b>How this is calculated:</b> implied price = backing % × '+m2txt()+' ÷ '+base(m)+'; vs spot = implied price ÷ '+(sp&&sp.price>0?usd(sp.price,2)+' live spot (gold-api.com)':'live spot (unavailable right now)')+'.</p>':'');}
 let LP=null,PM=null;
 const DT=iso=>{if(!iso)return 'date n/a';const d=new Date(String(iso).slice(0,10)+'T12:00:00Z');return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});};
